@@ -1,0 +1,1 @@
+"""NEX Telegram bot application."""

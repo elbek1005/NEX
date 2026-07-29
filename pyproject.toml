@@ -1,0 +1,33 @@
+[project]
+name = "nex"
+version = "0.1.0"
+description = "Production-ready Telegram media bot"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+  "aiogram>=3.30,<4.0",
+  "alembic>=1.18,<2.0",
+  "asyncpg>=0.31,<1.0",
+  "loguru>=0.7,<1.0",
+  "pydantic-settings>=2.13,<3.0",
+  "redis>=5.0,<7.0",
+  "sqlalchemy>=2.0,<3.0",
+]
+
+[dependency-groups]
+dev = ["black>=26.0", "pytest>=8.0", "pytest-asyncio>=0.24", "ruff>=0.15"]
+
+[tool.black]
+line-length = 100
+target-version = ["py312"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["."]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["app"]
